@@ -1,0 +1,13 @@
+import { Header } from '@/components/Header';
+import { Footer } from '@/components/Footer';
+import { Hero } from '@/sections/Hero';
+import { Services } from '@/sections/Services';
+import { Portfolio } from '@/sections/Portfolio';
+import { Process } from '@/sections/Process';
+import { About } from '@/sections/About';
+import { Faq } from '@/sections/Faq';
+import { Contact } from '@/sections/Contact';
+import { site } from '@/lib/site';
+const schema={'@context':'https://schema.org','@type':'ProfessionalService',name:site.name,url:site.url,email:site.email,telephone:'+5547991597258',image:`${site.url}/brand/social.png`,sameAs:[site.instagram],founder:{'@type':'Person',name:'Bruno Mariano',jobTitle:'Fundador e CEO'},hasOfferCatalog:{'@type':'OfferCatalog',name:'Soluções digitais',itemListElement:['Sites institucionais','Landing pages','Sistemas web','Aplicativos','Google Ads','Meta Ads','Perfil da Empresa no Google'].map(name=>({'@type':'Offer',itemOffered:{'@type':'Service',name}}))}};
+export default function Home(){return <><a className="skip-link" href="#conteudo">Pular para o conteúdo</a><Header/><main id="conteudo"><Hero/><Services/><Portfolio/><Process/><About/><Faq/><Contact/></main><Footer/><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replace(/</g,'\\u003c')}}/></>}
+
