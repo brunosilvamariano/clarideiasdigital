@@ -1,0 +1,118 @@
+/* Coordenadas relativas mantêm as proporções da ilustração em cada breakpoint. */
+.scene {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 1.08;
+  margin: 0;
+  perspective: 1300px;
+}
+
+.halo {
+  position: absolute;
+  inset: 10% -4% 8% 5%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 60% 45%, #dbe0ffb3, #e5f6f250 45%, transparent 70%);
+  filter: blur(18px);
+  z-index: -2;
+}
+
+.grid {
+  position: absolute;
+  inset: 3% -2% 5% 0;
+  background-image: linear-gradient(#c9d3ec40 1px, transparent 1px), linear-gradient(90deg, #c9d3ec40 1px, transparent 1px);
+  background-size: 9% 9%;
+  mask-image: radial-gradient(ellipse, #0008, transparent 67%);
+  transform: rotate(-8deg);
+  z-index: -1;
+}
+
+.studioLabel {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  top: 4%;
+  left: 8%;
+  color: #6f7d98;
+  font-size: 1.45cqw;
+  font-weight: 600;
+  letter-spacing: .15em;
+}
+.studioLabel > span { width: 5px; height: 5px; border-radius: 2px; background: #e8ac5b; transform: rotate(45deg); }
+
+/* Moldura de navegador: borda de luz, profundidade e inclinação discreta. */
+.browser {
+  position: absolute;
+  width: 92%;
+  top: 14%;
+  left: 0;
+  padding: 6px;
+  border: 1px solid #fff;
+  border-radius: 16px;
+  background: #fdfdff;
+  box-shadow: 0 2px 3px #34468106, 0 20px 35px -15px #41538325, 0 48px 85px -35px #47577f38, 1px 0 0 1px #dce2f0;
+  transform: rotateY(-8deg) rotateX(6deg) rotateZ(-5deg);
+  transform-origin: 50% 50%;
+}
+.browserBar { height: 6.1cqw; min-height: 25px; display: flex; align-items: center; justify-content: space-between; padding: 0 2.8%; gap: 8%; }
+.windowControls { display: flex; gap: 4px; }
+.windowControls i { width: 5px; height: 5px; background: #ffbbae; border-radius: 50%; }
+.windowControls i:nth-child(2) { background: #f0d08d; }
+.windowControls i:last-child { background: #a8d6c6; }
+.address { width: 58%; display: flex; gap: 6px; align-items: center; justify-content: center; background: #f1f4f9; color: #7c89a1; border: 1px solid #e8edf5; border-radius: 6px; height: 3.3cqw; font-size: 1.35cqw; letter-spacing: .02em; }
+.address svg { width: 1.5cqw; height: 1.5cqw; }
+.browserIcon { width: 2cqw; height: 2cqw; color: #8792a6; }
+.canvas { position: relative; overflow: hidden; border: 1px solid #e4e8f3; border-radius: 9px; background: #f7f8fd; padding: 5% 6% 3%; }
+.canvas::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 95% 50%, #d5dcfa88, transparent 60%); pointer-events: none; }
+.projectNav { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10%; }
+.wordmark { font: 800 3.3cqw/1 var(--font-display); letter-spacing: -.08em; color: #243054; }
+.wordmark > span { color: #13b6a1; }
+.projectNav > span:nth-child(2) { font-size: 1.12cqw; color: #7f899d; }
+.navMenu { display: flex; flex-direction: column; gap: 3px; }
+.navMenu i { width: 12px; height: 1px; background: #465274; }
+.navMenu i:last-child { width: 8px; align-self: flex-end; }
+.projectCopy { position: relative; z-index: 2; width: 64%; }
+.overline { display: block; margin-bottom: 7%; font-size: 1.2cqw; font-weight: 600; letter-spacing: .15em; color: #737d99; }
+.headline { font-family: var(--font-display); font-weight: 700; font-size: 6.3cqw; line-height: 1.12; letter-spacing: -.065em; color: #253253; }
+.headline > span { color: #6671d9; }
+.projectCopy p { font-size: 1.35cqw; margin-top: 6%; color: #8b94a7; letter-spacing: -.02em; }
+.mockCta { display: inline-flex; align-items: center; gap: 13px; padding: 7px 12px; margin-top: 2%; border-radius: 5px; background: #4255d6; color: white; font-size: 1.4cqw; box-shadow: 0 4px 9px #4255d61a; }
+.mockCta > span { color: #bdc6ff; font-size: 2cqw; }
+.projectFooter { position: relative; display: flex; justify-content: space-between; align-items: center; margin-top: 11%; padding-top: 3%; border-top: 1px solid #e1e5f0; color: #8b95a9; font-size: 1.05cqw; letter-spacing: .06em; }
+.projectFooter > span:first-child { display: flex; align-items: center; gap: 5px; letter-spacing: 0; }
+.projectFooter i { display: inline-block; width: 4px; height: 4px; border: 1px solid #34b59e; border-radius: 50%; }
+
+/* Escultura abstrata em CSS: volumes luminosos nas cores da identidade. */
+.sculpture { position: absolute; right: -4%; top: 21%; width: 47%; height: 62%; transform: rotate(-14deg); }
+.ringBack, .ringFront { position: absolute; width: 85%; aspect-ratio: .85; border: 4.8cqw solid transparent; border-radius: 50%; }
+.ringBack { top: -4%; left: 11%; background: linear-gradient(145deg, #ecf3ff, #5667e9 27%, #aebeff 54%, #eaf1ff 68%, #7584e4 88%) border-box; mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0); mask-composite: exclude; transform: rotate(-28deg) skewY(7deg); filter: drop-shadow(2px 10px 9px #5264ba2b); }
+.ringFront { top: 25%; left: -5%; border-width: 5.1cqw; background: linear-gradient(135deg, #f6faff 0%, #adbcff 14%, #5766df 40%, #b3c7ff 64%, #e9f2ff 77%, #8497ed 93%) border-box; mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0); mask-composite: exclude; transform: rotate(26deg) skewY(-9deg); }
+.pearl { position: absolute; width: 23%; aspect-ratio: 1; left: 17%; top: 22%; border-radius: 50%; background: radial-gradient(circle at 30% 25%, #f6fffa 0%, #b9e6df 25%, #77bdbb 58%, #4e8d9a 90%); box-shadow: 3px 7px 10px #446e8b26, inset 0 0 3px #fff; }
+.orbitPoint { position: absolute; width: 8%; aspect-ratio: 1; right: 2%; top: 5%; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #fff1c8, #ecb158 70%); box-shadow: 0 4px 10px #cfad7438; }
+.sculptureShadow { position: absolute; width: 75%; height: 12%; bottom: -2%; left: 12%; border-radius: 50%; background: #6774a631; filter: blur(10px); transform: rotate(12deg); }
+
+/* Cartões em primeiro plano, sem métricas fictícias de desempenho. */
+.connectionCard { position: absolute; width: 43%; right: -3%; top: 52%; z-index: 3; padding: 3.5%; border: 1px solid #fff; border-radius: 14px; background: linear-gradient(135deg, #fffffff5, #ffffffed); backdrop-filter: blur(16px); box-shadow: 0 1px 1px #fff inset, 0 3px 8px #6675a106, 0 25px 45px -15px #485a8e30, 0 0 0 1px #e5eaf280; transform: rotate(5deg); animation: float 7s ease-in-out infinite; }
+.cardTop { display: flex; align-items: center; gap: 7px; }
+.cardTop > span:last-child { font-size: 1.1cqw; letter-spacing: .09em; color: #8b96ad; font-weight: 600; }
+.cardIcon { display: grid; place-items: center; padding: 6px; border-radius: 7px; background: #edf0ff; color: #5867df; }
+.cardIcon svg { width: 2.5cqw; height: 2.5cqw; }
+.cardTitle { margin-top: 8%; font: 650 3.1cqw/1.35 var(--font-display); color: #334361; letter-spacing: -.035em; }
+.cardTitle > span { color: #0cae97; }
+.connectionLine { display: block; width: 100%; margin-top: 9%; }
+.cardBottom { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid #edf0f7; padding-top: 8%; margin-top: 3%; font-size: 1.18cqw; color: #8995aa; }
+.cardBottom svg { width: 2cqw; height: 2cqw; color: #13ab91; }
+.craftLabel { position: absolute; display: flex; align-items: center; gap: 10px; padding: 2.6% 3.3%; left: 0; top: 77%; z-index: 4; border-radius: 12px; border: 1px solid #fff; background: #fffffff2; box-shadow: 0 15px 32px -15px #41578438, 0 0 0 1px #e8ecf580; transform: rotate(-3deg); }
+.craftIcon { display: grid; place-items: center; border: 1px solid #e9e8fb; background: #f1effc; border-radius: 9px; padding: 8px; color: #7b6bd0; }
+.craftIcon svg { width: 3cqw; height: 3cqw; }
+.craftLabel b { display: block; font-size: 1.8cqw; font-weight: 650; color: #47536c; }
+.craftLabel small { display: block; font-size: 1.2cqw; color: #8a96ac; margin-top: 3px; }
+
+@keyframes float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -7px; } }
+@media (max-width: 800px) { .scene { max-width: 580px; justify-self: center; margin-top: 15px; } }
+@media (max-width: 560px) { .scene { width: calc(100% + 12px); max-width: none; margin: 12px -6px 0; } .browser { border-radius: 12px; padding: 4px; } .connectionCard { right: -1%; border-radius: 10px; } .craftLabel { left: 1%; border-radius: 8px; gap: 7px; } .craftIcon { padding: 5px; border-radius: 6px; } .studioLabel { font-size: 1.7cqw; } }
+@media (prefers-reduced-motion: reduce) { .connectionCard { animation: none; } }
+
