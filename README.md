@@ -21,7 +21,7 @@ Abra http://localhost:3000. Produção: `npm run build` e `npm start`.
 - `src/app/robots.ts`, `sitemap.ts` e `icon.svg`: indexação e favicon.
 - `public/brand/`: arquivos de identidade e fotografia fornecidos.
 
-O portfólio em `src/sections/Portfolio.tsx` apresenta Higienização Fritz e Vértice Motors, com capturas fornecidas pelo responsável e links para os sites. Os dados de cada projeto ficam em `src/lib/projects.ts` e as imagens em `public/projects/`. O formulário abre uma mensagem no WhatsApp e não grava dados. Não há analytics, pixels ou cookies de rastreamento configurados.
+O portfólio em `src/sections/Portfolio.tsx` apresenta Higienização Fritz, Vértice Motors, BizPeek e Agenbarber, com capturas fornecidas pelo responsável e links para os projetos. O Agenbarber está identificado como em desenvolvimento. Os dados de cada projeto ficam em `src/lib/projects.ts` e as imagens em `public/projects/`; o campo opcional `status` exibe o selo e `linkLabel` personaliza o botão. O formulário abre uma mensagem no WhatsApp e não grava dados. Não há analytics, pixels ou cookies de rastreamento configurados.
 
 ## Publicação
 

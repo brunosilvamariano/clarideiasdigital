@@ -2,7 +2,7 @@ import Image from 'next/image';
 import { projects } from '@/lib/projects';
 import styles from './Portfolio.module.css';
 
-// Portfólio com projetos reais e acesso direto aos sites publicados.
+// Portfólio com projetos reais e identificação das experiências em desenvolvimento.
 export function Portfolio() {
   return (
     <section id="projetos" className="section" aria-labelledby="portfolio-title">
@@ -10,9 +10,9 @@ export function Portfolio() {
         <div className="section-heading">
           <div>
             <span className="eyebrow">DO PLANEJAMENTO AO MUNDO REAL</span>
-            <h2 id="portfolio-title">Boas ideias.<br />Projetos que já estão no ar.</h2>
+            <h2 id="portfolio-title">Boas ideias.<br />Projetos que ganham vida.</h2>
           </div>
-          <p>Conheça projetos da Clarideias e explore de perto como uma presença digital ganha forma.</p>
+          <p>Conheça sites e sistemas da Clarideias e explore soluções para diferentes negócios.</p>
         </div>
 
         <div className={styles.list}>
@@ -23,7 +23,7 @@ export function Portfolio() {
                 className={styles.preview}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`Visitar o site ${project.name} (abre em nova aba)`}
+                aria-label={`Conhecer ${project.name}${project.status ? ', em desenvolvimento' : ''} (abre em nova aba)`}
               >
                 <div className={styles.browserBar} aria-hidden="true">
                   <span className={styles.dots}><i /><i /><i /></span>
@@ -39,13 +39,14 @@ export function Portfolio() {
 
               <div className={styles.copy}>
                 <span className={styles.category}>{project.category}</span>
+                {project.status && <span className={styles.status}>{project.status}</span>}
                 <h3 id={`project-${project.id}`}>{project.name}</h3>
                 <p>{project.description}</p>
                 <ul className={styles.features} aria-label={`Destaques do projeto ${project.name}`}>
                   {project.features.map((feature) => <li key={feature}>{feature}</li>)}
                 </ul>
-                <a className={`button ${styles.visit}`} href={project.url} target="_blank" rel="noopener noreferrer" aria-label={`Visitar site ${project.name} (abre em nova aba)`}>
-                  Visitar site <span className={styles.newTab}>(nova aba)</span>
+                <a className={`button ${styles.visit}`} href={project.url} target="_blank" rel="noopener noreferrer" aria-label={`${project.linkLabel ?? 'Visitar site'} ${project.name} (abre em nova aba)`}>
+                  {project.linkLabel ?? 'Visitar site'} <span className={styles.newTab}>(nova aba)</span>
                 </a>
               </div>
             </article>
