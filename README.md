@@ -21,7 +21,7 @@ Abra http://localhost:3000. Produção: `npm run build` e `npm start`.
 - `src/app/robots.ts`, `sitemap.ts` e `icon.svg`: indexação e favicon.
 - `public/brand/`: arquivos de identidade e fotografia fornecidos.
 
-O portfólio em `src/sections/Portfolio.tsx` apresenta o projeto real Higienização Fritz, com captura fornecida pelo responsável e link para o site. O formulário abre uma mensagem no WhatsApp e não grava dados. Não há analytics, pixels ou cookies de rastreamento configurados.
+O portfólio em `src/sections/Portfolio.tsx` apresenta Higienização Fritz e Vértice Motors, com capturas fornecidas pelo responsável e links para os sites. Os dados de cada projeto ficam em `src/lib/projects.ts` e as imagens em `public/projects/`. O formulário abre uma mensagem no WhatsApp e não grava dados. Não há analytics, pixels ou cookies de rastreamento configurados.
 
 ## Publicação
 

@@ -1,4 +1,9 @@
 /* Uma vitrine ampla preserva a captura original, sem cortar o projeto. */
+.list {
+  display: grid;
+  gap: 28px;
+}
+
 .project {
   display: grid;
   grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
@@ -29,6 +34,9 @@
   color: #6b778c;
   font-size: 12px;
 }
+
+.browserBar > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+.dots { flex-shrink: 0; }
 
 .dots { display: flex; gap: 5px; }
 .dots i { width: 6px; height: 6px; background: #c9d2e6; border-radius: 50%; }
