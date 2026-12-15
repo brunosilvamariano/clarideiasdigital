@@ -1,3 +1,13 @@
+// O desenho original é preservado; as cores acompanham os tokens da página.
 export function Brand({ compact = false }: { compact?: boolean }) {
-  return <span className="brand"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><defs><linearGradient id="brand-gradient" x1="8" y1="54" x2="55" y2="7" gradientUnits="userSpaceOnUse"><stop stopColor="#6844ff"/><stop offset="1" stopColor="#00b9dc"/></linearGradient></defs><path d="M49 14a24 24 0 1 0 0 36" stroke="url(#brand-gradient)" strokeWidth="8" strokeLinecap="round"/><path d="m22 41 21-15" stroke="#0dc8a3" strokeWidth="8" strokeLinecap="round"/><circle cx="52" cy="23" r="5" fill="#f4a000"/></svg>{!compact && <span>clarideias<small>D I G I T A L</small></span>}</span>;
+  return (
+    <span className="brand">
+      <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <path d="M49 14a24 24 0 1 0 0 36" stroke="var(--accent)" strokeWidth="8" strokeLinecap="round" />
+        <path d="m22 41 21-15" stroke="var(--brand-detail, #1b1a1f)" strokeWidth="8" strokeLinecap="round" />
+        <circle cx="52" cy="23" r="5" fill="var(--yellow)" />
+      </svg>
+      {!compact && <span>clarideias<small>D I G I T A L</small></span>}
+    </span>
+  );
 }

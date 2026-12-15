@@ -3,7 +3,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { projects } from '@/lib/projects';
 import styles from './Portfolio.module.css';
 
-// O mosaico reutiliza as capturas reais. Texto e status permanecem acessíveis em cada link.
+// Cartões horizontais preservam integralmente as quatro capturas fornecidas.
 export function Portfolio() {
   return (
     <section id="projetos" className={styles.section} aria-labelledby="portfolio-title">
@@ -13,14 +13,17 @@ export function Portfolio() {
           {projects.map((project, index) => (
             <article id={`project-${project.id}`} className={`${styles.project} ${styles[`project${index + 1}`]}`} key={project.id}>
               <a href={project.url} className={styles.link} target="_blank" rel="noopener noreferrer" aria-labelledby={`title-${project.id}`} aria-describedby={`description-${project.id}${project.status ? ` status-${project.id}` : ''}`}>
-                {project.status && <span id={`status-${project.id}`} className={styles.status}>{project.status}</span>}
-                <div className={styles.frame}>
-                  <div className={styles.browserBar} aria-hidden="true"><span><i /><i /><i /></span><span>{project.domain}</span></div>
-                  <Image src={project.image} alt={project.imageAlt} sizes={index === 0 ? '(max-width: 760px) 90vw, 750px' : index === 3 ? '(max-width: 760px) 90vw, 850px' : '(max-width: 760px) 90vw, 440px'} className={styles.image} />
+                <div className={styles.preview}>
+                  <div className={styles.frame}>
+                    <div className={styles.browserBar} aria-hidden="true"><span><i /><i /><i /></span><span>{project.domain}</span><ArrowUpRight size={13} /></div>
+                    <Image src={project.image} alt={project.imageAlt} sizes="(max-width: 760px) calc(100vw - 72px), (max-width: 1248px) 43vw, 520px" className={styles.image} />
+                  </div>
                 </div>
-                <div className={styles.caption}>
-                  <h3 id={`title-${project.id}`}>{project.name}<ArrowUpRight size={17} aria-hidden="true" /></h3>
-                  <p id={`description-${project.id}`}>{project.description} <span>Abre em nova aba.</span></p>
+                <div className={styles.copy}>
+                  <div className={styles.meta}><span>{project.category}</span>{project.status && <span id={`status-${project.id}`} className={styles.status}>{project.status}</span>}</div>
+                  <div className={styles.titleRow}><h3 id={`title-${project.id}`}>{project.name}</h3><span className={styles.arrow} aria-hidden="true"><ArrowUpRight size={24} /></span></div>
+                  <p id={`description-${project.id}`}>{project.description}</p>
+                  <span className={styles.visit}>{project.linkLabel ?? 'Visitar site'}<ArrowUpRight size={16} aria-hidden="true" /><span className="sr-only"> (abre em nova aba)</span></span>
                 </div>
               </a>
             </article>

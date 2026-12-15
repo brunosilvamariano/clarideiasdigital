@@ -15,7 +15,7 @@ export function Hero() {
             <a className="text-link" href="#projetos"><span>Conheça os projetos</span><ArrowDown size={20} /></a>
           </div>
         </div>
-        <a href="#contato" className={styles.sticker} aria-label="Clareza para criar. Estratégia para crescer. Vamos conversar."><span>Clareza para criar.<br />Estratégia para crescer.</span></a>
+        <a href="#contato" className={styles.sticker} aria-label="Sua próxima conquista. Vamos conversar."><span>Sua próxima<br />conquista.</span></a>
       </div>
     </section>
   );

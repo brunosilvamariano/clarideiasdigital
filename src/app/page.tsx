@@ -1,5 +1,6 @@
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
+import { FloatingWhatsapp } from '@/components/FloatingWhatsapp';
 import { Hero } from '@/sections/Hero';
 import { Portfolio } from '@/sections/Portfolio';
 import { Faq } from '@/sections/Faq';
@@ -26,6 +27,7 @@ export default function Home() {
       <Header />
       <main id="conteudo"><Hero /><Portfolio /><Faq /><About /><Services /><Contact /></main>
       <Footer />
+      <FloatingWhatsapp />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }} />
     </>
   );
