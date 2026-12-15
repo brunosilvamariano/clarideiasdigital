@@ -1,54 +1,28 @@
 import Image from 'next/image';
+import { ArrowUpRight } from 'lucide-react';
 import { projects } from '@/lib/projects';
 import styles from './Portfolio.module.css';
 
-// Portfólio com projetos reais e identificação das experiências em desenvolvimento.
+// O mosaico reutiliza as capturas reais. Texto e status permanecem acessíveis em cada link.
 export function Portfolio() {
   return (
-    <section id="projetos" className="section" aria-labelledby="portfolio-title">
+    <section id="projetos" className={styles.section} aria-labelledby="portfolio-title">
       <div className="container">
-        <div className="section-heading">
-          <div>
-            <span className="eyebrow">DO PLANEJAMENTO AO MUNDO REAL</span>
-            <h2 id="portfolio-title">Boas ideias.<br />Projetos que ganham vida.</h2>
-          </div>
-          <p>Conheça sites e sistemas da Clarideias e explore soluções para diferentes negócios.</p>
-        </div>
-
-        <div className={styles.list}>
-          {projects.map((project) => (
-            <article className={styles.project} key={project.id} aria-labelledby={`project-${project.id}`}>
-              <a
-                href={project.url}
-                className={styles.preview}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Conhecer ${project.name}${project.status ? ', em desenvolvimento' : ''} (abre em nova aba)`}
-              >
-                <div className={styles.browserBar} aria-hidden="true">
-                  <span className={styles.dots}><i /><i /><i /></span>
-                  <span>{project.domain}</span>
+        <h2 id="portfolio-title" className="sr-only">Boas ideias. Projetos que ganham vida.</h2>
+        <div className={styles.grid}>
+          {projects.map((project, index) => (
+            <article id={`project-${project.id}`} className={`${styles.project} ${styles[`project${index + 1}`]}`} key={project.id}>
+              <a href={project.url} className={styles.link} target="_blank" rel="noopener noreferrer" aria-labelledby={`title-${project.id}`} aria-describedby={`description-${project.id}${project.status ? ` status-${project.id}` : ''}`}>
+                {project.status && <span id={`status-${project.id}`} className={styles.status}>{project.status}</span>}
+                <div className={styles.frame}>
+                  <div className={styles.browserBar} aria-hidden="true"><span><i /><i /><i /></span><span>{project.domain}</span></div>
+                  <Image src={project.image} alt={project.imageAlt} sizes={index === 0 ? '(max-width: 760px) 90vw, 750px' : index === 3 ? '(max-width: 760px) 90vw, 850px' : '(max-width: 760px) 90vw, 440px'} className={styles.image} />
                 </div>
-                <Image
-                  src={project.image}
-                  alt={project.imageAlt}
-                  sizes="(max-width: 800px) calc(100vw - 40px), (max-width: 1300px) 60vw, 780px"
-                  className={styles.image}
-                />
+                <div className={styles.caption}>
+                  <h3 id={`title-${project.id}`}>{project.name}<ArrowUpRight size={17} aria-hidden="true" /></h3>
+                  <p id={`description-${project.id}`}>{project.description} <span>Abre em nova aba.</span></p>
+                </div>
               </a>
-
-              <div className={styles.copy}>
-                <span className={styles.category}>{project.category}</span>
-                {project.status && <span className={styles.status}>{project.status}</span>}
-                <h3 id={`project-${project.id}`}>{project.name}</h3>
-                <p>{project.description}</p>
-                <ul className={styles.features} aria-label={`Destaques do projeto ${project.name}`}>
-                  {project.features.map((feature) => <li key={feature}>{feature}</li>)}
-                </ul>
-                <a className={`button ${styles.visit}`} href={project.url} target="_blank" rel="noopener noreferrer" aria-label={`${project.linkLabel ?? 'Visitar site'} ${project.name} (abre em nova aba)`}>
-                  {project.linkLabel ?? 'Visitar site'} <span className={styles.newTab}>(nova aba)</span>
-                </a>
-              </div>
             </article>
           ))}
         </div>
@@ -56,4 +30,3 @@ export function Portfolio() {
     </section>
   );
 }
-

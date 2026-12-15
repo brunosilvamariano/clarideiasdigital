@@ -17,11 +17,13 @@ Abra http://localhost:3000. Produção: `npm run build` e `npm start`.
 - `src/components/`: cabeçalho, marca e rodapé.
 - `src/lib/site.ts`: contatos, domínio e construção do link de WhatsApp.
 - `src/app/globals.css`: variáveis visuais, estilos comentados por área e breakpoints.
-- `src/app/layout.tsx`: metadados, Open Graph e fontes locais instaladas via npm.
+- `src/app/layout.tsx`: metadados, Open Graph e a fonte Bricolage Grotesque instalada localmente via npm.
 - `src/app/robots.ts`, `sitemap.ts` e `icon.svg`: indexação e favicon.
 - `public/brand/`: arquivos de identidade e fotografia fornecidos.
 
-O portfólio em `src/sections/Portfolio.tsx` apresenta Higienização Fritz, Vértice Motors, BizPeek e Agenbarber, com capturas fornecidas pelo responsável e links para os projetos. O Agenbarber está identificado como em desenvolvimento. Os dados de cada projeto ficam em `src/lib/projects.ts` e as imagens em `public/projects/`; o campo opcional `status` exibe o selo e `linkLabel` personaliza o botão. O formulário abre uma mensagem no WhatsApp e não grava dados. Não há analytics, pixels ou cookies de rastreamento configurados.
+A página segue a ordem hero → projetos → FAQ → sobre → soluções → contato → rodapé. O layout usa a composição do Marmalade como referência, com textos e imagens da Clarideias. Cada seção tem seu componente e os estilos em arquivos `.module.css`; os tokens, o cabeçalho e o rodapé ficam em `globals.css`. A seção de soluções mantém os seis serviços e usa miniaturas vetoriais locais feitas em CSS e Lucide.
+
+O portfólio em `src/sections/Portfolio.tsx` apresenta Higienização Fritz, Vértice Motors, BizPeek e Agenbarber em mosaico, com capturas fornecidas pelo responsável e links para os projetos. O Agenbarber está identificado como em desenvolvimento. Os dados de cada projeto ficam em `src/lib/projects.ts` e as imagens em `public/projects/`; o campo opcional `status` exibe o selo. As descrições aparecem ao passar o cursor ou focar um projeto e também identificam os links para leitores de tela. Os botões de contato abrem o WhatsApp; não há formulário nem armazenamento de dados. Não há analytics, pixels ou cookies de rastreamento configurados.
 
 ## Publicação
 

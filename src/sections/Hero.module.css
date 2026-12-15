@@ -1,0 +1,33 @@
+.hero { padding: 96px 0 80px; }
+.layout { position: relative; }
+.copy { max-width: 890px; }
+.copy h1 { margin-bottom: 30px; font-size: clamp(64px, 6.6vw, 84px); font-weight: 800; line-height: 1.12; letter-spacing: -.045em; }
+.orange, .blue { display: inline-block; padding: 0 .22em .055em; border-radius: 999px; line-height: .99; }
+.orange { color: #fff; background: var(--accent); transform: rotate(-2deg); }
+.blue { background: var(--sky); transform: rotate(1.5deg); }
+.copy p { max-width: 560px; font-size: 20px; line-height: 1.5; margin-bottom: 34px; }
+.actions { display: flex; align-items: center; gap: 32px; flex-wrap: wrap; }
+.sticker { position: absolute; right: -8px; top: 2px; width: 152px; height: 152px; border-radius: 50%; background: var(--yellow); display: grid; place-items: center; box-shadow: 0 13px 20px #1b1a1f20; transform: rotate(21deg); text-align: center; transition: transform .3s; }
+.sticker span { max-width: 115px; font-size: 19px; font-weight: 800; line-height: 1.05; }
+.sticker:hover { transform: rotate(9deg); }
+@media (max-width: 1050px) {
+  .copy { max-width: 750px; }
+  .copy h1 { font-size: 76px; }
+  .sticker { width: 126px; height: 126px; right: 0; top: 15px; }
+  .sticker span { font-size: 16px; max-width: 100px; }
+}
+@media (max-width: 760px) {
+  .hero { padding: 58px 0 64px; }
+  .copy h1 { font-size: clamp(45px, 9.7vw, 70px); line-height: 1.16; }
+  .copy p { max-width: 520px; font-size: 18px; }
+  .sticker { position: static; width: 108px; height: 108px; margin: 36px 8px 0 auto; }
+  .sticker span { font-size: 15px; max-width: 88px; }
+  .actions { gap: 26px; }
+  .actions .button { font-size: 16px; padding: 16px 20px; }
+}
+@media (max-width: 420px) {
+  .copy h1 { font-size: clamp(39px, 10vw, 45px); }
+  .copy p { font-size: 17px; }
+  .actions { align-items: flex-start; flex-direction: column; gap: 24px; }
+  .actions .button { gap: 10px; padding-inline: 17px; font-size: 15px; }
+}

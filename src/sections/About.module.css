@@ -1,104 +1,31 @@
-/* Fundo arquitetônico de cor sólida, com profundidade e enquadramento próprio. */
-.portrait {
-  margin: 0;
-  padding: 10px;
-  min-width: 0;
-  border: 1px solid #e2e7ef;
-  border-radius: 24px;
-  background: #fff;
-  box-shadow: 0 22px 55px -28px #243e6d32;
-}
-
-.stage {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  height: 405px;
-  border-radius: 16px;
-  background: #edf1f6;
-}
-
-.stage::before {
-  content: '';
-  position: absolute;
-  inset: 18px;
-  border: 1px solid #fff;
-  border-radius: 8px;
-  z-index: -1;
-}
-
-.arch {
-  position: absolute;
-  inset: 52px 14% -100px 14%;
-  border-radius: 200px 200px 0 0;
-  background: #d5dfeb;
-  box-shadow: inset 1px 1px #ffffff90, 14px 0 0 #e3eaf2;
-  z-index: -1;
-}
-
-.signature {
-  position: absolute;
-  top: 30px;
-  left: 30px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: #5a6e88;
-  font-size: 10px;
-  letter-spacing: .15em;
-  font-weight: 700;
-}
-
-.signature span { color: #8494aa; font-weight: 450; }
-.photo {
-  position: absolute;
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 0;
-  top: 45px;
-  filter: drop-shadow(0 12px 14px #35465c12);
-}
-
-.accent {
-  position: absolute;
-  right: 26px;
-  bottom: 24px;
-  display: flex;
-  gap: 5px;
-  align-items: flex-end;
-}
-.accent i { display: block; width: 5px; height: 20px; background: #4359ee; border-radius: 2px; }
-.accent i:nth-child(2) { height: 29px; background: #7362dd; }
-.accent i:last-child { height: 39px; background: #17ad98; }
-
-.caption {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 15px;
-  padding: 25px 22px 20px;
-}
-.role { display: block; color: #5263a2; font-size: 11px; font-weight: 650; letter-spacing: .14em; margin-bottom: 9px; }
-.caption h3 { margin: 0 0 7px; font-size: 26px; letter-spacing: -.04em; font-weight: 750; }
-.caption p { margin: 0; color: #7b8799; font-size: 13px; }
-.monogram { font: 700 37px/1 var(--font-display); letter-spacing: -.08em; color: #c6cfdf; }
-.monogram span { color: #17ad98; }
-
-@media (min-width: 561px) and (max-width: 800px) {
-  .stage { height: 345px; }
-  .photo { width: 120%; max-width: none; left: -10%; }
-  .caption { padding: 22px 12px 16px; }
-  .caption h3 { font-size: 23px; }
-  .signature { left: 23px; top: 26px; font-size: 9px; gap: 5px; }
-  .monogram { display: none; }
-}
-
-@media (max-width: 560px) {
-  .portrait { width: 100%; max-width: 430px; margin-inline: auto; }
-  .stage { height: clamp(300px, 85vw, 385px); }
-  .caption { padding: 23px 16px 17px; }
-  .caption h3 { font-size: 25px; }
-  .signature { left: 26px; top: 27px; }
+/* Retrato real sobre os campos de cor e o selo circular da referência. */
+.portrait { position: relative; margin: 0; min-width: 0; }
+.stage { position: relative; isolation: isolate; height: 560px; border-radius: 32px; background: var(--sky); overflow: hidden; }
+.arch { position: absolute; top: 60px; left: 9%; right: 9%; aspect-ratio: 1; border-radius: 50%; background: var(--yellow); z-index: -1; }
+.signature { display: none; }
+.photo { position: absolute; top: 45px; left: -15%; display: block; width: 130%; height: auto; max-width: none; }
+.accent { display: none; }
+.caption { position: absolute; right: -24px; bottom: 28px; width: 136px; height: 136px; border-radius: 50%; display: grid; place-items: center; text-align: center; background: var(--mint); transform: rotate(12deg); box-shadow: 0 12px 20px #1b1a1f15; }
+.caption > div { padding: 15px; }
+.role { display: block; margin-bottom: 7px; font-size: 10px; font-weight: 700; }
+.caption h3 { font-size: 21px; line-height: 1; margin: 0; }
+.caption p, .monogram { display: none; }
+.grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 96px; align-items: center; }
+.copy h2 { margin-bottom: 32px; }
+.copy > p { font-size: 18px; line-height: 1.6; }
+.copy > p:first-of-type { color: var(--ink); font-size: 20px; }
+.values { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; padding: 28px 0; margin: 38px 0; border-block: 1px solid var(--line); }
+.values span { display: flex; flex-direction: column; gap: 12px; color: var(--muted); font-size: 14px; }
+.values svg { color: var(--ink); width: 29px; height: 29px; stroke-width: 1.8; }
+@media (max-width: 1000px) { .grid { gap: 55px; } .stage { height: 500px; } .photo { width: 150%; left: -25%; } .values { gap: 15px; } }
+@media (max-width: 760px) {
+  .grid { grid-template-columns: 1fr; gap: 56px; }
+  .portrait { width: 100%; max-width: 480px; margin-inline: auto; padding-right: 14px; }
+  .stage { height: clamp(380px, 110vw, 540px); }
+  .photo { width: 130%; left: -15%; top: 35px; }
+  .caption { right: 0; bottom: 22px; width: 116px; height: 116px; }
+  .caption h3 { font-size: 19px; }
+  .copy > p { font-size: 17px; }
+  .copy > p:first-of-type { font-size: 19px; }
+  .values { margin-block: 30px; }
 }
