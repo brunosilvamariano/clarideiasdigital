@@ -7,12 +7,12 @@ import { Faq } from '@/sections/Faq';
 import { About } from '@/sections/About';
 import { Services } from '@/sections/Services';
 import { Contact } from '@/sections/Contact';
-import { site } from '@/lib/site';
+import { shareImage, site } from '@/lib/site';
 
 const schema = {
   '@context': 'https://schema.org', '@type': 'ProfessionalService',
   name: site.name, url: site.url, email: site.email, telephone: '+5547991597258',
-  image: `${site.url}/brand/social.png`, sameAs: [site.instagram],
+  image: `${site.url}${shareImage.url}`, sameAs: [site.instagram],
   founder: { '@type': 'Person', name: 'Bruno Mariano', jobTitle: 'Fundador e CEO' },
   hasOfferCatalog: {
     '@type': 'OfferCatalog', name: 'Soluções digitais',

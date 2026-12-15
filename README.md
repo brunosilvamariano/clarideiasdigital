@@ -21,6 +21,8 @@ Abra http://localhost:3000. Produção: `npm run build` e `npm start`.
 - `src/app/robots.ts`, `sitemap.ts` e `icon.svg`: indexação e favicon.
 - `public/brand/`: arquivos de identidade e fotografia fornecidos.
 
+A imagem de compartilhamento escolhida pelo responsável está em `public/brand/clarideias-compartilhamento.png`. A configuração central em `src/lib/site.ts` é usada pelos metadados Open Graph, Twitter Card e pelos dados estruturados da agência.
+
 A página segue a ordem hero → projetos → FAQ → sobre → soluções → contato → rodapé. O layout usa a composição do Marmalade como referência, com textos e imagens da Clarideias. Cada seção tem seu componente e os estilos em arquivos `.module.css`; os tokens, o cabeçalho e o rodapé ficam em `globals.css`. A seção de soluções mantém os seis serviços e usa miniaturas vetoriais locais feitas em CSS e Lucide.
 
 O portfólio em `src/sections/Portfolio.tsx` apresenta Higienização Fritz, Vértice Motors, BizPeek e Agenbarber em uma grade de dois cartões por linha, com capturas integrais, descrições visíveis e links para os projetos. No celular, os cartões ficam em uma coluna. O Agenbarber está identificado como em desenvolvimento. Os dados de cada projeto ficam em `src/lib/projects.ts` e as imagens em `public/projects/`; o campo opcional `status` exibe o selo. A logo preserva o desenho original com as cores da página, também aplicadas ao favicon. Os botões de contato e o atalho flutuante em `src/components/FloatingWhatsapp.tsx` abrem o WhatsApp; não há formulário nem armazenamento de dados. Não há analytics, pixels ou cookies de rastreamento configurados.
