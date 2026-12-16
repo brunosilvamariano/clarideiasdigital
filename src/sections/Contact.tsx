@@ -14,7 +14,7 @@ export function Contact() {
           </div>
           <div className={styles.actions}>
             <a className="button" href={whatsapp()} target="_blank" rel="noopener noreferrer">Fale com a Clarideias <ArrowRight size={20} /></a>
-            <a className={styles.email} href={`mailto:${site.email}`}>{site.email}</a>
+            <a className={styles.profileLink} href={site.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram da Clarideias Digital (abre em nova aba)">@clarideiasdigital</a>
             <a className={styles.phone} href={whatsapp()} target="_blank" rel="noopener noreferrer">{site.phone}</a>
           </div>
         </div>
