@@ -7,7 +7,7 @@ export function Footer() {
       <div className="container">
         <div className="footer-grid">
           <div className="footer-intro">
-            <a href="#inicio" aria-label="Clarideias Digital, voltar ao início"><Brand /></a>
+            <a href="#inicio" aria-label="Clarideias Digitais, voltar ao início"><Brand /></a>
             <p>Clareza para criar.<br />Estratégia para crescer.</p>
           </div>
           <div className="footer-links"><h3>Explore</h3><a href="#projetos">Projetos</a><a href="#duvidas">Perguntas frequentes</a><a href="#sobre">A Clarideias</a><a href="#solucoes">Soluções</a><a href="#contato">Contato</a></div>

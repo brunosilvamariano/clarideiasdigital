@@ -9,7 +9,7 @@ export function Header() {
   return (
     <header className="header">
       <div className="container header-inner">
-        <a href="#inicio" aria-label="Clarideias Digital, início"><Brand /></a>
+        <a href="#inicio" aria-label="Clarideias Digitais, início"><Brand /></a>
         <nav id="main-navigation" aria-label="Navegação principal" className={open ? 'navigation open' : 'navigation'} onKeyDown={(event) => { if (event.key === 'Escape') setOpen(false); }}>
           {links.map(([href, text]) => <a href={href} key={href} onClick={() => setOpen(false)}>{text}</a>)}
         </nav>
