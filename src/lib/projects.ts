@@ -1,8 +1,8 @@
 import type { StaticImageData } from 'next/image';
 import fritzPreview from '../../public/projects/higienizacao-fritz.png';
-import verticePreview from '../../public/projects/vertice-motors.png';
+import brasaPreview from '../../public/projects/brasa-47.png';
 import bizpeekPreview from '../../public/projects/bizpeek.png';
-import agenbarberPreview from '../../public/projects/agenbarber.png';
+import auriaPreview from '../../public/projects/auria-mobile.png';
 
 type Project = {
   id: string;
@@ -32,15 +32,15 @@ export const projects: Project[] = [
     imageAlt: 'Página inicial do Higienização Fritz, com apresentação dos serviços e solicitação de orçamento pelo WhatsApp.',
   },
   {
-    id: 'vertice-motors',
-    name: 'Vértice Motors',
-    url: 'https://verticemotors-alpha.vercel.app/',
-    domain: 'verticemotors-alpha.vercel.app',
-    category: 'SITE AUTOMOTIVO · VITRINE DE VEÍCULOS',
-    description: 'Uma experiência digital para apresentar a Vértice Motors e seu estoque de veículos, com uma identidade visual marcante e acesso direto ao atendimento pelo WhatsApp.',
-    features: ['Apresentação da marca', 'Vitrine de veículos', 'Contato pelo WhatsApp'],
-    image: verticePreview,
-    imageAlt: 'Página inicial da Vértice Motors, com destaque para um veículo Volkswagen, navegação para o estoque e contato pelo WhatsApp.',
+    id: 'brasa-47',
+    name: 'Brasa 47',
+    url: 'https://brasaburgues.vercel.app/',
+    domain: 'brasaburgues.vercel.app',
+    category: 'CARDÁPIO DIGITAL · PAINEL ADMINISTRATIVO',
+    description: 'Um cardápio digital para explorar os lanches, montar o próprio burger e enviar o pedido pelo WhatsApp, com identidade visual marcante e painel administrativo para a operação.',
+    features: ['Cardápio digital', 'Montador de burger', 'Painel administrativo'],
+    image: brasaPreview,
+    imageAlt: 'Página inicial da Brasa 47, com o título Seu burger. Suas regras., um hambúrguer e acesso ao cardápio e ao montador.',
   },
   {
     id: 'bizpeek',
@@ -55,16 +55,14 @@ export const projects: Project[] = [
     linkLabel: 'Conhecer projeto',
   },
   {
-    id: 'agenbarber',
-    name: 'Agenbarber',
-    url: 'https://agenbarber.vercel.app/entrar',
-    domain: 'agenbarber.vercel.app',
-    category: 'SISTEMA WEB · GESTÃO DE BARBEARIAS',
-    description: 'Um sistema para gestão de barbearias em desenvolvimento, pensado para apoiar a organização da rotina do negócio em uma experiência simples e com personalidade.',
-    features: ['Gestão de barbearias', 'Experiência de acesso', 'Design com identidade'],
-    image: agenbarberPreview,
-    imageAlt: 'Tela de acesso do Agenbarber, com fotografia de uma barbearia, tons acolhedores e formulário para entrar na conta.',
-    status: 'Em desenvolvimento',
-    linkLabel: 'Ver prévia',
+    id: 'auria-mobile',
+    name: 'Áuria Mobile',
+    url: 'https://mobilecelulares.vercel.app/',
+    domain: 'mobilecelulares.vercel.app',
+    category: 'CATÁLOGO DIGITAL · PAINEL ADMINISTRATIVO',
+    description: 'Uma loja de celulares com catálogo de produtos, carrinho e pedidos pelo WhatsApp, acompanhada de painel administrativo para gerenciar o negócio.',
+    features: ['Catálogo de produtos', 'Carrinho e pedidos pelo WhatsApp', 'Painel administrativo'],
+    image: auriaPreview,
+    imageAlt: 'Página inicial da Áuria Mobile, com busca de produtos, carrinho e destaque para celulares e pedidos pelo WhatsApp.',
   },
 ];
