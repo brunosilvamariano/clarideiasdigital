@@ -3,6 +3,8 @@ import fritzPreview from '../../public/projects/higienizacao-fritz.png';
 import brasaPreview from '../../public/projects/brasa-47.png';
 import bizpeekPreview from '../../public/projects/bizpeek.png';
 import auriaPreview from '../../public/projects/auria-mobile.png';
+import ruaroPreview from '../../public/projects/ruaro-personal.jpg';
+import luxePreview from '../../public/projects/luxe-beauty.jpg';
 
 type Project = {
   id: string;
@@ -64,5 +66,27 @@ export const projects: Project[] = [
     features: ['Catálogo de produtos', 'Carrinho e pedidos pelo WhatsApp', 'Painel administrativo'],
     image: auriaPreview,
     imageAlt: 'Página inicial da Áuria Mobile, com busca de produtos, carrinho e destaque para celulares e pedidos pelo WhatsApp.',
+  },
+  {
+    id: 'ruaro-personal',
+    name: 'Ruaro Personal',
+    url: 'https://ruaropersonal.vercel.app/',
+    domain: 'ruaropersonal.vercel.app',
+    category: 'SITE INSTITUCIONAL · PERSONAL TRAINING',
+    description: 'Uma presença digital para apresentar o trabalho do Ruaro, os serviços de personal training e o universo do treino, com galeria e contato direto pelo WhatsApp.',
+    features: ['Apresentação dos serviços', 'Galeria de imagens', 'Contato pelo WhatsApp'],
+    image: ruaroPreview,
+    imageAlt: 'Página inicial do Ruaro Personal, com fotografia em preto e branco, o título Treine com propósito e botões de contato.',
+  },
+  {
+    id: 'luxe-beauty',
+    name: 'Luxe Beauty',
+    url: 'https://luxebeauty-bice.vercel.app/',
+    domain: 'luxebeauty-bice.vercel.app',
+    category: 'SITE INSTITUCIONAL · BELEZA E ESTÉTICA',
+    description: 'Um site para apresentar os serviços de cílios, sobrancelhas e epilação da Janice em Joinville, com trabalhos reais, avaliações e agendamento pelo WhatsApp.',
+    features: ['Galeria de trabalhos', 'Avaliações de clientes', 'Agendamento pelo WhatsApp'],
+    image: luxePreview,
+    imageAlt: 'Página inicial da Luxe Beauty, com identidade visual clara, fotografias de cílios e sobrancelhas e acesso ao agendamento.',
   },
 ];

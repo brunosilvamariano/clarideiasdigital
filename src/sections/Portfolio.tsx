@@ -3,7 +3,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { projects } from '@/lib/projects';
 import styles from './Portfolio.module.css';
 
-// Cartões horizontais preservam integralmente as quatro capturas fornecidas.
+// Cartões horizontais preservam integralmente as capturas dos projetos.
 export function Portfolio() {
   return (
     <section id="projetos" className={styles.section} aria-labelledby="portfolio-title">
